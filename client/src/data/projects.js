@@ -9,7 +9,7 @@ export const majorProjects = [
     tags: ['React', 'Node.js', 'Express', 'MERN Stack'],
     gradient: 'from-orange-900 via-amber-800 to-orange-600',
     liveUrl: '#',
-    githubUrl: 'https://github.com',
+   githubUrl: "https://github.com/TadeseWami/Food-Delivery",
   },
   {
     id: 'quickshow',
@@ -20,7 +20,7 @@ export const majorProjects = [
     tags: ['React', 'Node.js', 'Express', 'JavaScript'],
     gradient: 'from-blue-950 via-blue-900 to-indigo-700',
     liveUrl: '#',
-    githubUrl: 'https://github.com',
+   githubUrl: "https://github.com/TadeseWami/QUICKSHOW",
   },
   {
     id: 'bunalens',
@@ -31,7 +31,7 @@ export const majorProjects = [
     tags: ['Python', 'Machine Learning', 'Deep Learning', 'React'],
     gradient: 'from-indigo-950 via-indigo-900 to-purple-700',
     liveUrl: '#',
-    githubUrl: 'https://github.com',
+   githubUrl: "https://github.com/TadeseWami/BunaLens",
   },
   {
     id: 'houserent',
@@ -42,6 +42,6 @@ export const majorProjects = [
     tags: ['TypeScript', 'NestJS', 'React', 'PostgreSQL', 'SQL'],
     gradient: 'from-emerald-950 via-emerald-900 to-teal-700',
     liveUrl: '#',
-    githubUrl: 'https://github.com',
+   githubUrl: "https://github.com/TadeseWami/houserent",
   },
 ];

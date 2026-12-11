@@ -1,6 +1,6 @@
-import React from 'react';
-import { ExternalLink, Github, Sparkles } from 'lucide-react';
-import { majorProjects } from '../data/projects';
+import React from "react";
+import { ExternalLink, Github, Sparkles } from "lucide-react";
+import { majorProjects } from "../data/projects";
 
 export default function Projects({ highlightedProjectId }) {
   return (
@@ -11,10 +11,12 @@ export default function Projects({ highlightedProjectId }) {
             <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-widest text-brand-600 uppercase mb-2">
               <Sparkles size={14} /> Featured Work
             </div>
-            <h3 className="text-3xl font-bold text-gray-900 tracking-tight">Major Projects</h3>
+            <h3 className="text-3xl font-bold text-gray-900 tracking-tight">
+              Major Projects
+            </h3>
           </div>
           <a
-            href="https://github.com"
+            href="https://github.com/TadeseWami"
             target="_blank"
             rel="noreferrer"
             className="mt-4 md:mt-0 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:text-brand-700 transition"
@@ -33,13 +35,15 @@ export default function Projects({ highlightedProjectId }) {
                 id={`project-${project.id}`}
                 className={`group rounded-2xl overflow-hidden transition duration-300 flex flex-col justify-between border ${
                   isHighlighted
-                    ? 'border-brand-500 ring-4 ring-brand-500/20 shadow-2xl scale-[1.01]'
-                    : 'border-gray-200/90 hover:border-gray-300 hover:shadow-xl'
+                    ? "border-brand-500 ring-4 ring-brand-500/20 shadow-2xl scale-[1.01]"
+                    : "border-gray-200/90 hover:border-gray-300 hover:shadow-xl"
                 }`}
               >
                 <div>
                   {/* Visual Banner */}
-                  <div className={`h-44 bg-gradient-to-tr ${project.gradient} p-6 flex flex-col justify-between relative`}>
+                  <div
+                    className={`h-44 bg-gradient-to-tr ${project.gradient} p-6 flex flex-col justify-between relative`}
+                  >
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-mono uppercase tracking-wider text-white/80">
                         {project.category}
