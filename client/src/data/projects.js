@@ -8,7 +8,7 @@ export const majorProjects = [
       'A full-stack food ordering and delivery platform with menu browsing, cart management, order tracking, and backend REST APIs.',
     tags: ['React', 'Node.js', 'Express', 'MERN Stack'],
     gradient: 'from-orange-900 via-amber-800 to-orange-600',
-    liveUrl: '#',
+    liveUrl: 'https://food-delivery-frontend-vris.onrender.com',
    githubUrl: "https://github.com/TadeseWami/Food-Delivery",
   },
   {
@@ -30,7 +30,7 @@ export const majorProjects = [
       'An intelligent computer vision and deep learning system built for visual analysis, automated detection, and actionable insights.',
     tags: ['Python', 'Machine Learning', 'Deep Learning', 'React'],
     gradient: 'from-indigo-950 via-indigo-900 to-purple-700',
-    liveUrl: '#',
+    liveUrl: 'https://bunalens.vercel.app/',
    githubUrl: "https://github.com/TadeseWami/BunaLens",
   },
   {

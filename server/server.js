@@ -1,16 +1,28 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import nodemailer from 'nodemailer';
 
 dotenv.config();
-
+console.log({
+  emailConfigured: !!process.env.EMAIL_USER,
+  passwordConfigured: !!process.env.EMAIL_PASS,
+  passwordLength: process.env.EMAIL_PASS?.length,
+});
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
 app.use(express.json());
-
+    //transporter
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 // In-memory messages store (can be connected to MongoDB / PostgreSQL)
 const contactMessages = [];
 
@@ -76,50 +88,124 @@ app.get('/api/profile', (req, res) => {
 });
 
 // Handle contact form submissions
-app.post('/api/contact', (req, res) => {
-  const { name, email, subject, message } = req.body;
+// app.post('/api/contact', (req, res) => {
+//   const { name, email, subject, message } = req.body;
 
-  if (!name || !email || !message) {
-    return res.status(400).json({
-      error: 'Please provide name, email, and message.'
+//   if (!name || !email || !message) {
+//     return res.status(400).json({
+//       error: 'Please provide name, email, and message.'
+//     });
+//   }
+
+//   // Simple email validation regex
+//   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//   if (!emailRegex.test(email)) {
+//     return res.status(400).json({
+//       error: 'Invalid email address.'
+//     });
+//   }
+
+//   const newMessage = {
+//     id: Date.now().toString(),
+//     name,
+//     email,
+//     subject: subject || 'General Inquiry',
+//     message,
+//     receivedAt: new Date().toISOString()
+//   };
+
+//   contactMessages.push(newMessage);
+//   console.log(`[Contact Form] New message from ${name} (${email}): ${message.slice(0, 50)}...`);
+
+//   return res.status(201).json({
+//     success: true,
+//     message: 'Thank you! Your message has been received.',
+//     messageId: newMessage.id
+//   });
+// });
+
+// // List received messages (for admin/developer testing)
+// app.get('/api/messages', (req, res) => {
+//   res.json({
+//     count: contactMessages.length,
+//     messages: contactMessages
+//   });
+// });
+
+// // app.listen(PORT, () => {
+//   console.log(`🚀 Portfolio backend server running on http://localhost:${PORT}`);
+// });
+
+app.post('/api/contact', async (req, res) => {
+  try {
+    const { name, email, subject, message } = req.body;
+
+    // Validate required fields
+    if (!name || !email || !message) {
+      return res.status(400).json({
+        error: 'Please provide name, email, and message.',
+      });
+    }
+
+    // Validate email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({
+        error: 'Invalid email address.',
+      });
+    }
+
+    // Create email
+    const mailOptions = {
+      from: process.env.EMAIL_USER,
+      to: process.env.EMAIL_USER,
+      replyTo: email,
+      subject: subject || `Portfolio Contact: ${name}`,
+
+      text: `
+You have received a new message from your portfolio.
+
+Name: ${name}
+Email: ${email}
+Subject: ${subject || 'General Inquiry'}
+
+Message:
+${message}
+      `,
+    };
+
+    // Send email
+    const info = await transporter.sendMail(mailOptions);
+
+    // Store message temporarily
+    const newMessage = {
+      id: Date.now().toString(),
+      name,
+      email,
+      subject: subject || 'General Inquiry',
+      message,
+      receivedAt: new Date().toISOString(),
+    };
+
+    contactMessages.push(newMessage);
+
+    console.log('Contact email sent:', info.messageId);
+
+    return res.status(201).json({
+      success: true,
+      message: 'Thank you! Your message has been sent successfully.',
+    });
+
+  } catch (error) {
+    console.error('Contact form error:', error);
+
+    return res.status(500).json({
+      error: 'Unable to send your message. Please try again later.',
     });
   }
-
-  // Simple email validation regex
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return res.status(400).json({
-      error: 'Invalid email address.'
-    });
-  }
-
-  const newMessage = {
-    id: Date.now().toString(),
-    name,
-    email,
-    subject: subject || 'General Inquiry',
-    message,
-    receivedAt: new Date().toISOString()
-  };
-
-  contactMessages.push(newMessage);
-  console.log(`[Contact Form] New message from ${name} (${email}): ${message.slice(0, 50)}...`);
-
-  return res.status(201).json({
-    success: true,
-    message: 'Thank you! Your message has been received.',
-    messageId: newMessage.id
-  });
-});
-
-// List received messages (for admin/developer testing)
-app.get('/api/messages', (req, res) => {
-  res.json({
-    count: contactMessages.length,
-    messages: contactMessages
-  });
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Portfolio backend server running on http://localhost:${PORT}`);
+ console.log(`🚀 Portfolio backend server running on http://localhost:${PORT}`);
 });
